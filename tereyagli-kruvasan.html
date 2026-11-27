@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tereyağlı kruvasan | Kısa Bi Mola?</title>
+  <!-- Ana sayfayla aynı yazı tiplerini yükler. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <!-- Mobil menü için şablonun ortak kodunu yükler. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body class="tanim-sayfasi gorselli-sayfa">
+  <header class="nav" id="navbar" role="banner">
+    <nav class="nav-inner container" aria-label="Ana menü">
+      <a href="index.html#hero" class="nav-logo" id="nav-logo-link" aria-label="Kısa Bi Mola? ana sayfası">
+
+        <div class="nav-logo-words">
+          <span class="nav-logo-name">Kısa Bi Mola?</span>
+          <span class="nav-logo-sub">Kafe</span>
+        </div>
+      </a>
+
+      <!-- Hazır olan bölümlere giden ana menü. -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Ürünlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="urunlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="urunlerimiz.html#kahveler">Kahveler</a></li>
+              <li><a href="urunlerimiz.html#tatlilar">Tatlılar</a></li>
+              <li><a href="urunlerimiz.html#atistirmaliklar">Atıştırmalıklar</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Birimlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="birimlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="birimlerimiz.html#kahve-bari">Kahve Barı</a></li>
+              <li><a href="birimlerimiz.html#mutfak">Mutfak</a></li>
+              <li><a href="birimlerimiz.html#servis">Servis</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-ve-vizyon.html" class="nav-link">Misyon ve Vizyon</a></li>
+        <li><a href="duyurular.html" class="nav-link">Duyurular</a></li>
+        <li><a href="sayilarla-kafemiz.html" class="nav-link">Sayılarla Kafemiz</a></li>
+        <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
+      </ul>
+
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobil menü">
+      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Menüyü kapat">&times;</button>
+      <!-- Dar ekranlarda aynı menü seçeneklerini gösterir. -->
+      <ul class="mobile-links" role="list">
+        <li><a class="mobile-link" href="index.html">Ana Sayfa</a></li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Ürünlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="urunlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="urunlerimiz.html#kahveler">Kahveler</a></li>
+              <li><a href="urunlerimiz.html#tatlilar">Tatlılar</a></li>
+              <li><a href="urunlerimiz.html#atistirmaliklar">Atıştırmalıklar</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Birimlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="birimlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="birimlerimiz.html#kahve-bari">Kahve Barı</a></li>
+              <li><a href="birimlerimiz.html#mutfak">Mutfak</a></li>
+              <li><a href="birimlerimiz.html#servis">Servis</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="mobile-link" href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-ve-vizyon.html" class="mobile-link">Misyon ve Vizyon</a></li>
+        <li><a href="duyurular.html" class="nav-link">Duyurular</a></li>
+        <li><a href="sayilarla-kafemiz.html" class="mobile-link">Sayılarla Kafemiz</a></li>
+        <li><a class="mobile-link" href="iletisim.html">İletişim</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <!-- Sayfanın başlığını fotoğraflı giriş alanında gösterir. -->
+    <div class="ic-sayfa-gorseli">
+      <img src="asstes/gallery_cozy_corner.png" alt="" width="1200" height="420">
+      <div class="ic-sayfa-basligi container">
+        <h1 class="section-heading">Tereyağlı Kruvasan</h1>
+      </div>
+    </div>
+    <div class="urun-ayrinti container ic-sayfa-icerigi">
+    <a href="urunlerimiz.html">← Ürünlerimize dön</a>
+    <!-- Şablondan seçilen ürünün görselini ve bilgilerini gösterir. -->
+    <article class="urun-tanitimi">
+      <img src="asstes/menu_croissant.jpg" alt="Tereyağlı kruvasan">
+      <div>
+        <p>Kat kat hamurdan hazırlanan, reçelle servis edilen kruvasan.</p>
+        <p><strong>Kategori</strong> Atıştırmalıklar</p>
+        <p><strong>220 TL</strong></p>
+      </div>
+    </article>
+    </div>
+  </main>
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <!-- Kafenin yazı logosunu gösterir. -->
+          <strong>Kısa Bi Mola?</strong>
+          <p class="footer-tagline">Bir kahve, bir nefes, kısa bi mola.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Alt bağlantılar">
+          <ul class="footer-links" role="list">
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="index.html#menu">Menü</a></li>
+            <li><a href="index.html#gallery">Galeri</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <!-- Alt bilgiden içerik yönetim paneline ulaşılır. -->
+            <li><a href="yonetim-paneli.html">Yönetim Paneli</a></li>
+          </ul>
+        </nav>
+        <!-- Alt bilgide kafenin konumunu ve iletişim bilgilerini gösterir. -->
+        <div class="footer-contact">
+          <p>Adres: Karabaş Mahallesi, Pertev Paşa Caddesi No: 2, İzmit / Kocaeli</p>
+          <p>Telefon: 0555 555 55 55</p>
+          <p>Instagram: @kisabimola</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">Kısa Bi Mola?</p>
+        <p class="footer-made">Tasarımcı: Sueda Tut</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

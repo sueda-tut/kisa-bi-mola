@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kısa Bi Mola?</title>
+  <!-- Site paylaşımında görünen kafe bilgileri. -->
+  <meta name="description" content="İzmit Çarşı, kahve, tatlı ve kısa bir mola." />
+  <meta name="keywords" content="İzmit Çarşı, kafe, kahve, tatlı, atıştırmalık" />
+  <meta property="og:title" content="Kısa Bi Mola?" />
+  <meta property="og:description" content="Bir kahve, bir nefes, kısa bi mola." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="asstes/8088465-garden-7111101.jpg" />
+
+  <!-- Favicon / Website Link Logo -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="asstes/8088465-garden-7111101.jpg" />
+  <!-- DNS prefetch for all external CDN domains — resolves hostnames in the
+       background so CDN connections start faster, improving FCP and TTI. -->
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+
+  <!-- Google Fonts: Cormorant Garamond (serif) + DM Sans (sans-serif) -->
+  <!-- display=swap prevents FOIT — text shows in fallback font immediately -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+
+  <!-- GSAP + ScrollTrigger + SplitType + Lenis CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
+  <!-- Preload hero image (LCP element) so it renders as fast as possible -->
+  <link rel="preload" as="image" href="asstes/8088465-garden-7111101.jpg" fetchpriority="high" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <!-- ============================================================ -->
+  <!-- PAGE LOADER -->
+  <!-- ============================================================ -->
+  <div class="loader" id="loader" role="status" aria-label="Sayfa yükleniyor">
+    <div class="loader-inner">
+      <svg class="loader-logo" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="40" cy="40" r="36" stroke="#5A3E36" stroke-width="1.5"/>
+        <path d="M24 44 Q40 28 56 44" stroke="#5A3E36" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="loader-progress-bar"><span id="loader-fill"></span></div>
+      <p class="loader-text">Kısa Bi Mola? hazırlanıyor…</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- NAVIGATION -->
+  <!-- ============================================================ -->
+  <header class="nav" id="navbar" role="banner">
+    <nav class="nav-inner container" aria-label="Ana menü">
+      <a href="#hero" class="nav-logo" id="nav-logo-link" aria-label="Kısa Bi Mola? ana sayfası">
+        <div class="nav-logo-words">
+          <span class="nav-logo-name">Kısa Bi Mola?</span>
+          <span class="nav-logo-sub">Kafe</span>
+        </div>
+      </a>
+
+      <!-- Hazır olan bölümlere giden ana menü. -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Ürünlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="urunlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="urunlerimiz.html#kahveler">Kahveler</a></li>
+              <li><a href="urunlerimiz.html#tatlilar">Tatlılar</a></li>
+              <li><a href="urunlerimiz.html#atistirmaliklar">Atıştırmalıklar</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Birimlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="birimlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="birimlerimiz.html#kahve-bari">Kahve Barı</a></li>
+              <li><a href="birimlerimiz.html#mutfak">Mutfak</a></li>
+              <li><a href="birimlerimiz.html#servis">Servis</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-ve-vizyon.html" class="nav-link">Misyon ve Vizyon</a></li>
+        <li><a href="duyurular.html" class="nav-link">Duyurular</a></li>
+        <li><a href="sayilarla-kafemiz.html" class="nav-link">Sayılarla Kafemiz</a></li>
+        <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
+      </ul>
+
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobil menü">
+      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Menüyü kapat">&times;</button>
+      <!-- Dar ekranlarda aynı menü seçeneklerini gösterir. -->
+      <ul class="mobile-links" role="list">
+        <li><a class="mobile-link" href="index.html">Ana Sayfa</a></li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Ürünlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="urunlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="urunlerimiz.html#kahveler">Kahveler</a></li>
+              <li><a href="urunlerimiz.html#tatlilar">Tatlılar</a></li>
+              <li><a href="urunlerimiz.html#atistirmaliklar">Atıştırmalıklar</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Birimlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="birimlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="birimlerimiz.html#kahve-bari">Kahve Barı</a></li>
+              <li><a href="birimlerimiz.html#mutfak">Mutfak</a></li>
+              <li><a href="birimlerimiz.html#servis">Servis</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="mobile-link" href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-ve-vizyon.html" class="mobile-link">Misyon ve Vizyon</a></li>
+        <li><a href="duyurular.html" class="nav-link">Duyurular</a></li>
+        <li><a href="sayilarla-kafemiz.html" class="mobile-link">Sayılarla Kafemiz</a></li>
+        <li><a class="mobile-link" href="iletisim.html">İletişim</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================================================ -->
+    <!-- 1. HERO SECTION -->
+    <!-- ============================================================ -->
+    <section class="hero duyuru-acilisi" id="hero" aria-label="Açılış duyuruları">
+      <!-- Parallax image container -->
+      <div class="hero-image-wrap" id="hero-img-wrap">
+        <!-- IMAGE: Hero background — asstes/8088465-garden-7111101.jpg (warm garden café) -->
+        <img
+          src="asstes/8088465-garden-7111101.jpg"
+          alt=""
+          class="hero-image"
+          id="hero-img"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <!-- Subtle steam SVG animation -->
+      <div class="hero-steam" aria-hidden="true">
+        <svg class="steam-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+          <path class="steam-path s1" d="M100 380 Q80 320 100 260 Q120 200 100 140" stroke="rgba(248,245,242,0.18)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path class="steam-path s2" d="M130 380 Q150 310 130 240 Q110 170 130 100" stroke="rgba(248,245,242,0.12)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path class="steam-path s3" d="M70 380 Q50 300 70 220 Q90 140 70 60" stroke="rgba(248,245,242,0.10)" stroke-width="1" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Açılış fotoğrafının üzerinde seçili duyuruyu gösterir. -->
+      <div id="duyurular" class="hero-content container">
+        <p class="hero-eyebrow">Duyurular</p>
+        <h1 class="duyuru-marka">Kısa Bi Mola?</h1>
+        <h2 class="hero-title"><button type="button" id="acilis-duyuru-basligi" class="duyuru-baslik-dugmesi" data-duyuru="duyuru-1">Kısa Bi Mola? Açıldı</button></h2>
+        <p class="hero-tagline">Bir kahve, bir nefes, kısa bi mola.</p>
+        <p id="acilis-duyuru-ozeti">Sizinle tanışmak için çok heyecanlıyız!</p>
+        <p class="hero-tagline" id="acilis-duyuru-tarihi" hidden>Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
+        <div class="hero-cta">
+          <a href="duyurular.html" class="btn btn-ghost">Tüm Duyurular</a>
+        </div>
+      </div>
+      <!-- Oklar ve noktalar duyurular arasında elle geçiş sağlar. -->
+      <button type="button" class="duyuru-oku duyuru-oku-sol" id="onceki-duyuru" aria-label="Önceki duyuru">‹</button>
+      <button type="button" class="duyuru-oku duyuru-oku-sag" id="sonraki-duyuru" aria-label="Sonraki duyuru">›</button>
+      <div class="duyuru-gostergeleri" role="group" aria-label="Duyuru seçimi">
+        <button type="button" class="duyuru-noktasi" data-gorsel="asstes/8088465-garden-7111101.jpg" aria-label="1. duyuru" aria-current="true"></button>
+        <button type="button" class="duyuru-noktasi" data-gorsel="asstes/gallery_barista_pour.png" aria-label="2. duyuru" aria-current="false"></button>
+        <button type="button" class="duyuru-noktasi" data-gorsel="asstes/hoahoa111-cafe-5972490.jpg" aria-label="3. duyuru" aria-current="false"></button>
+        <button type="button" class="duyuru-noktasi" data-gorsel="asstes/menu_espresso.jpg" aria-label="4. duyuru" aria-current="false"></button>
+        <button type="button" class="duyuru-noktasi" data-gorsel="asstes/menu_cheesecake.jpg" aria-label="5. duyuru" aria-current="false"></button>
+        <button type="button" id="duyuru-gecis-dugmesi">Durdur</button>
+      </div>
+      <!-- Duyuru ayrıntıları açılır pencerede gösterilir. -->
+        <dialog class="duyuru-penceresi" id="duyuru-1" aria-labelledby="duyuru-baslik-1">
+          <h2 id="duyuru-baslik-1">Kısa Bi Mola? Açıldı</h2>
+          <p>Sizinle tanışmak için çok heyecanlıyız!</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-2" aria-labelledby="duyuru-baslik-2">
+          <h2 id="duyuru-baslik-2">Açılışa Özel İkinci Kahve %50 İndirimli</h2>
+          <p>İki kahve aldığında ikinci kahven %50 indirimli.</p>
+          <p>Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-3" aria-labelledby="duyuru-baslik-3">
+          <h2 id="duyuru-baslik-3">Öğrencilere Hafta İçi %25 İndirim</h2>
+          <p>Hafta içi öğrenci kartını gösterenlere kahvelerde %25 indirim var.</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-4" aria-labelledby="duyuru-baslik-4">
+          <h2 id="duyuru-baslik-4">Espresso Tadım Günü</h2>
+          <p>Cumartesi saat 15.00’te espresso tadımına bekleriz.</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-5" aria-labelledby="duyuru-baslik-5">
+          <h2 id="duyuru-baslik-5">San Sebastian Peynirli Kek Menüde</h2>
+          <p>San Sebastian peynirli kekimizi henüz denemediniz mi? Bir dilim kek ve kahveyle kısa bi mola verin.</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. ABOUT SECTION -->
+    <!-- ============================================================ -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+
+        <!-- Eyebrow label -->
+        <div class="section-label reveal-text" data-split="chars">— Hakkımızda</div>
+
+        <div class="about-grid">
+          <!-- Image side -->
+          <div class="about-image-col">
+            <div class="about-image-wrap clip-reveal">
+              <!-- IMAGE: About section — asstes/hoahoa111-cafe-5972490.jpg (person reading in café) -->
+              <img
+                src="asstes/hoahoa111-cafe-5972490.jpg"
+                alt="Kafede kitap okuyan misafir"
+                class="about-img"
+                loading="lazy" decoding="async"
+              />
+            </div>
+            <div class="about-accent-card reveal-up">
+              <span class="accent-number">İzmit</span>
+              <span class="accent-label">Çarşı</span>
+            </div>
+          </div>
+
+          <!-- Text side -->
+          <div class="about-text-col">
+            <h2 class="section-heading reveal-text" id="about-heading" data-split="lines">
+              Çarşıda<br/><em>Kısa Bi Mola.</em>
+            </h2>
+            <div class="about-body">
+              <p class="about-para reveal-up">Kısa Bi Mola?, İzmit Çarşı’da günün koşturmacasına küçük bir ara vermek isteyenler için tasarlanmış bir kafe.</p>
+              <p class="about-para reveal-up">Ders çıkışında ya da bir arkadaşınla buluşmadan önce uğrayabileceğin sıcak bir ortam sunuyoruz.</p>
+              <p class="about-para reveal-up">Bir fincan kahveye tereyağlı kruvasan, San Sebastian peynirli kek ya da sıcak bir sandviç eşlik edebilir.</p>
+            </div>
+            <div class="about-values reveal-up">
+              <div class="value-item"><span class="value-icon" aria-hidden="true">◦</span> Kahveler</div>
+              <div class="value-item"><span class="value-icon" aria-hidden="true">◦</span> Tatlılar</div>
+              <div class="value-item"><span class="value-icon" aria-hidden="true">◦</span> Atıştırmalıklar</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-width quote band -->
+        <div class="about-quote reveal-fade">
+          <blockquote class="marquee-quote">
+            <span class="marquee-inner">
+              <em>"Bir kahve, bir nefes, kısa bi mola."</em>
+              &nbsp;&nbsp;&nbsp;&nbsp;—&nbsp;&nbsp;&nbsp;&nbsp;
+              <em>"Bir kahve, bir nefes, kısa bi mola."</em>
+              &nbsp;&nbsp;&nbsp;&nbsp;—&nbsp;&nbsp;&nbsp;&nbsp;
+              <em>"Bir kahve, bir nefes, kısa bi mola."</em>
+              &nbsp;&nbsp;&nbsp;&nbsp;—&nbsp;&nbsp;&nbsp;&nbsp;
+            </span>
+          </blockquote>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. FEATURED MENU SECTION -->
+    <!-- ============================================================ -->
+    <section class="menu" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-label reveal-text" data-split="chars">— Menümüz</div>
+          <h2 class="section-heading reveal-text" id="menu-heading" data-split="lines">
+            Kahveler, Tatlılar ve Atıştırmalıklar
+          </h2>
+          <p class="section-subtext reveal-up">Menümüzden bir kahve, bir tatlı ya da sıcak bir atıştırmalık seç.</p>
+        </div>
+
+        <!-- Menu Category Tabs -->
+        <div class="menu-tabs reveal-up" role="tablist" aria-label="Ürün kategorileri">
+          <button class="menu-tab active" data-filter="all" role="tab" aria-selected="true" id="tab-all">Tümü</button>
+          <button class="menu-tab" data-filter="drinks" role="tab" aria-selected="false" id="tab-drinks">Kahveler</button>
+          <button class="menu-tab" data-filter="food" role="tab" aria-selected="false" id="tab-food">Atıştırmalıklar</button>
+          <button class="menu-tab" data-filter="desserts" role="tab" aria-selected="false" id="tab-desserts">Tatlılar</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menu-grid" role="tabpanel" aria-labelledby="tab-all">
+
+          <!-- Şablonun kart düzeniyle seçilen alkolsüz ürünler listelenir. -->
+          <article class="menu-card magnetic-card" data-category="drinks" data-index="0">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_espresso.jpg" alt="Espresso" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Kahveler</span><span class="menu-card-price">180 TL</span></div>
+              <h3 class="menu-card-title"><a href="espresso.html">Espresso</a></h3>
+              <p class="menu-card-desc">Yoğun aromalı, küçük fincanda servis edilen kahve.</p>
+            </div>
+          </article>
+          <article class="menu-card magnetic-card" data-category="drinks" data-index="1">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_cappuccino.jpg" alt="Kapuçino" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Kahveler</span><span class="menu-card-price">240 TL</span></div>
+              <h3 class="menu-card-title"><a href="kapucino.html">Kapuçino</a></h3>
+              <p class="menu-card-desc">Espresso, sıcak süt ve süt köpüğüyle hazırlanır.</p>
+            </div>
+          </article>
+          <article class="menu-card magnetic-card" data-category="drinks" data-index="2">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_coldbrew.jpg" alt="Soğuk demleme kahve" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Kahveler</span><span class="menu-card-price">280 TL</span></div>
+              <h3 class="menu-card-title"><a href="soguk-demleme-kahve.html">Soğuk Demleme Kahve</a></h3>
+              <p class="menu-card-desc">Soğuk suda 18 saat demlenen, yumuşak içimli kahve.</p>
+            </div>
+          </article>
+          <article class="menu-card magnetic-card" data-category="drinks" data-index="3">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_icedmocha.jpg" alt="Soğuk moka" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Kahveler</span><span class="menu-card-price">320 TL</span></div>
+              <h3 class="menu-card-title"><a href="soguk-moka.html">Soğuk Moka</a></h3>
+              <p class="menu-card-desc">Espresso, kakao, soğuk süt ve kremayla hazırlanır.</p>
+            </div>
+          </article>
+          <article class="menu-card magnetic-card" data-category="food" data-index="4">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_croissant.jpg" alt="Tereyağlı kruvasan" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Atıştırmalıklar</span><span class="menu-card-price">220 TL</span></div>
+              <h3 class="menu-card-title"><a href="tereyagli-kruvasan.html">Tereyağlı Kruvasan</a></h3>
+              <p class="menu-card-desc">Kat kat hamurdan hazırlanan, reçelle servis edilen kruvasan.</p>
+            </div>
+          </article>
+          <article class="menu-card magnetic-card" data-category="food" data-index="5">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_sandwich.jpg" alt="Füme tavuklu sandviç" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Atıştırmalıklar</span><span class="menu-card-price">450 TL</span></div>
+              <h3 class="menu-card-title"><a href="fume-tavuklu-sandvic.html">Füme Tavuklu Sandviç</a></h3>
+              <p class="menu-card-desc">Füme tavuk, avokado ve domatesli sandviç.</p>
+            </div>
+          </article>
+          <article class="menu-card magnetic-card" data-category="desserts" data-index="6">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_cheesecake.jpg" alt="San Sebastian peynirli kek" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Tatlılar</span><span class="menu-card-price">340 TL</span></div>
+              <h3 class="menu-card-title"><a href="san-sebastian-peynirli-kek.html">San Sebastian Peynirli Kek</a></h3>
+              <p class="menu-card-desc">Üstü kızarmış, içi kremamsı peynirli kek. Meyve sosuyla sunulur.</p>
+            </div>
+          </article>
+          <article class="menu-card magnetic-card" data-category="desserts" data-index="7">
+            <div class="menu-card-image-wrap">
+              <img src="asstes/menu_raspberrytart.png" alt="Antep fıstıklı frambuazlı tart" class="menu-card-img" loading="lazy">
+              <div class="menu-card-overlay"><span class="menu-card-view">İncele</span></div>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top"><span class="menu-card-category">Tatlılar</span><span class="menu-card-price">370 TL</span></div>
+              <h3 class="menu-card-title"><a href="antep-fistikli-frambuazli-tart.html">Antep Fıstıklı Frambuazlı Tart</a></h3>
+              <p class="menu-card-desc">Antep fıstığı dolgusu, frambuaz ve vanilyalı krema ile hazırlanan tart.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="menu-footer reveal-up">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. SIGNATURE DISHES — Alternating editorial layout -->
+    <!-- ============================================================ -->
+    <section class="signature" id="signature" aria-labelledby="signature-heading">
+      <div class="container">
+        <div class="section-label reveal-text" data-split="chars">— Kafeden Seçtiklerimiz</div>
+        <h2 class="section-heading reveal-text" id="signature-heading" data-split="lines">
+          Kahve ve Mutfaktan Seçtiklerimiz
+        </h2>
+      </div>
+
+      <!-- Signature 1: Image left, text right -->
+      <div class="signature-item signature-item--normal">
+        <div class="signature-image-wrap clip-reveal">
+          <!-- IMAGE: asstes/bbom100892-cafe-7454951.jpg (espresso machine) -->
+          <img src="asstes/bbom100892-cafe-7454951.jpg" alt="Espresso tezgâhı" class="signature-img" loading="lazy" decoding="async" />
+        </div>
+        <div class="signature-content reveal-up">
+          <span class="signature-number" aria-hidden="true">01</span>
+          <h3 class="signature-title">Espresso</h3>
+          <p class="signature-desc">Yoğun aromalı espresso küçük fincanda servis edilir.</p>
+          <a href="#menu" class="btn btn-outline magnetic" id="sig1-cta">Kahveleri İncele →</a>
+        </div>
+      </div>
+
+      <!-- Signature 2: Image right, text left (reversed) -->
+      <div class="signature-item signature-item--reversed">
+        <div class="signature-image-wrap clip-reveal">
+          <!-- IMAGE: asstes/shixugang-coffee-563800.jpg (milk pour into coffee) -->
+          <img src="asstes/shixugang-coffee-563800.jpg" alt="Kahveye süt eklenirken" class="signature-img" loading="lazy" decoding="async" />
+        </div>
+        <div class="signature-content reveal-up">
+          <span class="signature-number" aria-hidden="true">02</span>
+          <h3 class="signature-title">Kapuçino</h3>
+          <p class="signature-desc">Kapuçino, espresso, sıcak süt ve süt köpüğünü bir araya getirir.</p>
+        </div>
+      </div>
+
+      <!-- Signature 3: Image left, text right -->
+      <div class="signature-item signature-item--normal">
+        <div class="signature-image-wrap clip-reveal">
+          <!-- Menüde yer alan füme tavuklu sandviçin görseli. -->
+          <img src="asstes/menu_sandwich.jpg" alt="Füme tavuklu sandviç" class="signature-img" loading="lazy" decoding="async" />
+        </div>
+        <div class="signature-content reveal-up">
+          <span class="signature-number" aria-hidden="true">03</span>
+          <h3 class="signature-title">Füme Tavuklu Sandviç</h3>
+          <p class="signature-desc">Füme tavuklu sandviç, avokado ve domatesle hazırlanır.</p>
+          <a href="#menu" class="btn btn-outline magnetic" id="sig3-cta">Menüyü İncele →</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. GALLERY — Pinterest-style masonry -->
+    <!-- ============================================================ -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label reveal-text" data-split="chars">— Galeri</div>
+          <h2 class="section-heading reveal-text" id="gallery-heading" data-split="lines">
+            Kafemizden<br/><em>Kareler.</em>
+          </h2>
+        </div>
+      </div>
+
+      <div class="gallery-masonry" id="gallery-masonry" role="list">
+
+        <div class="gallery-item gallery-item--tall" role="listitem">
+          <!-- IMAGE: asstes/8088465-garden-7111101.jpg -->
+          <div class="gallery-item-inner">
+            <img src="asstes/8088465-garden-7111101.jpg" alt="Güneş alan kafe bahçesi" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <!-- IMAGE: asstes/pc500k-seoul-7106196.jpg -->
+          <div class="gallery-item-inner">
+            <img src="asstes/pc500k-seoul-7106196.jpg" alt="Ortak masalı kafe salonu" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <!-- IMAGE: asstes/shixugang-coffee-563800.jpg -->
+          <div class="gallery-item-inner">
+            <img src="asstes/shixugang-coffee-563800.jpg" alt="Espressoya süt eklenirken" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item--wide" role="listitem">
+          <!-- IMAGE: asstes/hoahoa111-cafe-5972490.jpg -->
+          <div class="gallery-item-inner">
+            <img src="asstes/hoahoa111-cafe-5972490.jpg" alt="Pencere kenarında kitap okuyan misafir" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item--tall" role="listitem">
+          <!-- IMAGE: asstes/bbom100892-cafe-7454951.jpg -->
+          <div class="gallery-item-inner">
+            <img src="asstes/bbom100892-cafe-7454951.jpg" alt="Kahve tezgâhındaki espresso makinesi" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <!-- IMAGE: asstes/pexels-brick-wall-1834784.jpg -->
+          <div class="gallery-item-inner">
+            <img src="asstes/pexels-brick-wall-1834784.jpg" alt="Tuğla duvarlı oturma köşesi" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item--tall" role="listitem">
+          <!-- IMAGE: asstes/gallery_cozy_corner.png -->
+          <div class="gallery-item-inner">
+            <img src="asstes/gallery_cozy_corner.png" alt="Yeşil bitkilerle çevrili oturma köşesi" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" role="listitem">
+          <!-- IMAGE: asstes/gallery_barista_pour.png -->
+          <div class="gallery-item-inner">
+            <img src="asstes/gallery_barista_pour.png" alt="Kahve köpüğüne desen yapan barista" class="gallery-img" loading="lazy" decoding="async" />
+            <div class="gallery-item-overlay" aria-hidden="true">
+              <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. TESTIMONIALS — Minimal auto-sliding -->
+    <!-- ============================================================ -->
+    <!-- Beş ürünü sırayla gösteren ana sayfa bölümü. -->
+    <section class="testimonials" id="urun-tanitimlari" aria-labelledby="urun-tanitim-basligi">
+      <div class="container">
+        <h2 class="section-heading" id="urun-tanitim-basligi">Menüden Seçtiklerimiz</h2>
+          <!-- Fotoğraf ve düğme aynı ürün ayrıntı sayfasını açar. -->
+          <article class="urun-tanitimi">
+            <a href="espresso.html"><img src="asstes/menu_espresso.jpg" alt="Espresso"></a>
+            <div>
+              <h3>Espresso</h3>
+              <p>180 TL</p>
+              <a class="btn btn-primary" href="espresso.html">Ürünü İncele</a>
+            </div>
+          </article>
+          <article class="urun-tanitimi" hidden>
+            <a href="kapucino.html"><img src="asstes/menu_cappuccino.jpg" alt="Kapuçino"></a>
+            <div>
+              <h3>Kapuçino</h3>
+              <p>240 TL</p>
+              <a class="btn btn-primary" href="kapucino.html">Ürünü İncele</a>
+            </div>
+          </article>
+          <article class="urun-tanitimi" hidden>
+            <a href="soguk-moka.html"><img src="asstes/menu_icedmocha.jpg" alt="Soğuk moka"></a>
+            <div>
+              <h3>Soğuk Moka</h3>
+              <p>320 TL</p>
+              <a class="btn btn-primary" href="soguk-moka.html">Ürünü İncele</a>
+            </div>
+          </article>
+          <article class="urun-tanitimi" hidden>
+            <a href="fume-tavuklu-sandvic.html"><img src="asstes/menu_sandwich.jpg" alt="Füme tavuklu sandviç"></a>
+            <div>
+              <h3>Füme Tavuklu Sandviç</h3>
+              <p>450 TL</p>
+              <a class="btn btn-primary" href="fume-tavuklu-sandvic.html">Ürünü İncele</a>
+            </div>
+          </article>
+          <article class="urun-tanitimi" hidden>
+            <a href="san-sebastian-peynirli-kek.html"><img src="asstes/menu_cheesecake.jpg" alt="San Sebastian peynirli kek"></a>
+            <div>
+              <h3>San Sebastian Peynirli Kek</h3>
+              <p>340 TL</p>
+              <a class="btn btn-primary" href="san-sebastian-peynirli-kek.html">Ürünü İncele</a>
+            </div>
+          </article>
+        <!-- Oklarla elle ilerlenir, ortadaki düğme otomatik geçişi yönetir. -->
+        <div class="testimonials-controls" aria-label="Ürün tanıtımı denetimleri" role="group">
+          <button type="button" id="onceki-urun" aria-label="Önceki ürün">←</button>
+          <button type="button" id="urun-gecis-dugmesi">Durdur</button>
+          <button type="button" id="sonraki-urun" aria-label="Sonraki ürün">→</button>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ============================================================ -->
+    <!-- ATMOSPHERE / FULL-WIDTH BREAK SECTION -->
+    <!-- ============================================================ -->
+    <section class="atmosphere" id="atmosphere" aria-label="Kafe ortamı">
+      <div class="atmosphere-image-wrap parallax-image-wrap">
+        <!-- IMAGE: asstes/sklorg-french-restaurant-2506490.jpg -->
+        <img src="asstes/sklorg-french-restaurant-2506490.jpg" alt="Akşam ışıklarıyla aydınlanan kafe girişi" class="atmosphere-img parallax-img" loading="lazy" decoding="async" />
+        <div class="atmosphere-overlay"></div>
+      </div>
+      <div class="atmosphere-content container">
+        <p class="atmosphere-label reveal-text" data-split="chars">Çarşıda bir buluşma noktası</p>
+        <h2 class="atmosphere-heading reveal-text" data-split="words">
+          "Bir Fincan Kahveye<br/>Biraz Zaman Ayır."
+        </h2>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 8. CONTACT SECTION -->
+    <!-- ============================================================ -->
+    <!-- Onaylanan örnek iletişim bilgilerini gösterir. -->
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="section-heading" id="contact-heading">İletişim</h2>
+        <p>Adres: Karabaş Mahallesi, Pertev Paşa Caddesi No: 2, İzmit / Kocaeli</p>
+        <p>Telefon: 0555 555 55 55</p>
+        <a class="btn btn-outline" href="iletisim.html">İletişim Sayfasını Aç</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- 9. FOOTER -->
+  <!-- ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <!-- Kafenin adını alt bilgide gösterir. -->
+          <strong>Kısa Bi Mola?</strong>
+          <p class="footer-tagline">Bir kahve, bir nefes, kısa bi mola.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Alt bağlantılar">
+          <ul class="footer-links" role="list">
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="#menu">Menü</a></li>
+            <li><a href="#gallery">Galeri</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <!-- Alt bilgiden içerik yönetim paneline ulaşılır. -->
+            <li><a href="yonetim-paneli.html">Yönetim Paneli</a></li>
+          </ul>
+        </nav>
+        <!-- Alt bilgide kafenin konumunu ve iletişim bilgilerini gösterir. -->
+        <div class="footer-contact">
+          <p>Adres: Karabaş Mahallesi, Pertev Paşa Caddesi No: 2, İzmit / Kocaeli</p>
+          <p>Telefon: 0555 555 55 55</p>
+          <p>Instagram: @kisabimola</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">Kısa Bi Mola?</p>
+        <p class="footer-made">Tasarımcı: Sueda Tut</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobil menüyü ve ürün filtrelerini çalıştıran dosyayı yükler. -->
+  <script src="main.js" defer></script>
+  <script src="duyurular.js" defer></script>
+
+</body>
+</html>

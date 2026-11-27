@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <!-- Duyuru arşivini Türkçe ve mobil uyumlu açar. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duyuru Arşivi | Kısa Bi Mola?</title>
+  <!-- Ana sayfayla aynı yazı tiplerini yükler. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <script src="duyurular.js" defer></script>
+  <!-- Mobil menü için şablonun ortak kodunu yükler. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body class="tanim-sayfasi gorselli-sayfa">
+  <header class="nav" id="navbar" role="banner">
+    <nav class="nav-inner container" aria-label="Ana menü">
+      <a href="index.html#hero" class="nav-logo" id="nav-logo-link" aria-label="Kısa Bi Mola? ana sayfası">
+
+        <div class="nav-logo-words">
+          <span class="nav-logo-name">Kısa Bi Mola?</span>
+          <span class="nav-logo-sub">Kafe</span>
+        </div>
+      </a>
+
+      <!-- Hazır olan bölümlere giden ana menü. -->
+      <ul class="nav-links" role="list">
+        <li><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Ürünlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="urunlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="urunlerimiz.html#kahveler">Kahveler</a></li>
+              <li><a href="urunlerimiz.html#tatlilar">Tatlılar</a></li>
+              <li><a href="urunlerimiz.html#atistirmaliklar">Atıştırmalıklar</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Birimlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="birimlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="birimlerimiz.html#kahve-bari">Kahve Barı</a></li>
+              <li><a href="birimlerimiz.html#mutfak">Mutfak</a></li>
+              <li><a href="birimlerimiz.html#servis">Servis</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-ve-vizyon.html" class="nav-link">Misyon ve Vizyon</a></li>
+        <li><a href="duyurular.html" class="nav-link">Duyurular</a></li>
+        <li><a href="sayilarla-kafemiz.html" class="nav-link">Sayılarla Kafemiz</a></li>
+        <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
+      </ul>
+
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobil menü">
+      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Menüyü kapat">&times;</button>
+      <!-- Dar ekranlarda aynı menü seçeneklerini gösterir. -->
+      <ul class="mobile-links" role="list">
+        <li><a class="mobile-link" href="index.html">Ana Sayfa</a></li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Ürünlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="urunlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="urunlerimiz.html#kahveler">Kahveler</a></li>
+              <li><a href="urunlerimiz.html#tatlilar">Tatlılar</a></li>
+              <li><a href="urunlerimiz.html#atistirmaliklar">Atıştırmalıklar</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <!-- Alt menüyü fareyle veya klavyeyle açar. -->
+          <details class="alt-menu">
+            <summary class="nav-link">Birimlerimiz</summary>
+            <ul class="alt-menu-baglantilari">
+              <li><a href="birimlerimiz.html">Tümünü Gör</a></li>
+              <li><a href="birimlerimiz.html#kahve-bari">Kahve Barı</a></li>
+              <li><a href="birimlerimiz.html#mutfak">Mutfak</a></li>
+              <li><a href="birimlerimiz.html#servis">Servis</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="mobile-link" href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="misyon-ve-vizyon.html" class="mobile-link">Misyon ve Vizyon</a></li>
+        <li><a href="duyurular.html" class="nav-link">Duyurular</a></li>
+        <li><a href="sayilarla-kafemiz.html" class="mobile-link">Sayılarla Kafemiz</a></li>
+        <li><a class="mobile-link" href="iletisim.html">İletişim</a></li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <!-- Sayfanın başlığını fotoğraflı giriş alanında gösterir. -->
+    <div class="ic-sayfa-gorseli">
+      <img src="asstes/8088465-garden-7111101.jpg" alt="" width="1200" height="420">
+      <div class="ic-sayfa-basligi container">
+        <h1 class="section-heading" id="duyuru-basligi">Duyuru Arşivi</h1>
+      </div>
+    </div>
+    <div class="container duyuru-donus"><a href="index.html#duyurular">← Ana sayfadaki duyurulara dön</a></div>
+    <!-- Duyuru kartları ilgili açılır pencereyi gösterir. -->
+    <section class="duyurular" id="duyurular" aria-labelledby="duyuru-basligi">
+      <div class="container">
+        <!-- Arşivde her seferinde tek duyuruyu geniş bir fotoğraf üzerinde gösterir. -->
+        <div id="arsiv-duyuru" class="duyuru-acilisi arsiv-duyuru" aria-label="Arşiv duyuruları">
+          <img id="hero-img" class="arsiv-duyuru-gorseli" src="asstes/gallery_barista_pour.png" alt="">
+          <div class="arsiv-duyuru-icerigi">
+            <h2><button type="button" id="acilis-duyuru-basligi" class="duyuru-baslik-dugmesi" data-duyuru="duyuru-1">Açılışa Özel İkinci Kahve %50 İndirimli</button></h2>
+            <p id="acilis-duyuru-ozeti">İki kahve aldığında ikinci kahven %50 indirimli.</p>
+            <p id="acilis-duyuru-tarihi">Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
+          </div>
+          <button type="button" class="duyuru-oku duyuru-oku-sol" id="onceki-duyuru" aria-label="Önceki duyuru">‹</button>
+          <button type="button" class="duyuru-oku duyuru-oku-sag" id="sonraki-duyuru" aria-label="Sonraki duyuru">›</button>
+          <div class="duyuru-gostergeleri" role="group" aria-label="Duyuru seçimi">
+            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/gallery_barista_pour.png" aria-label="1. duyuru" aria-current="true"></button>
+            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/8088465-garden-7111101.jpg" aria-label="2. duyuru" aria-current="false"></button>
+            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/hoahoa111-cafe-5972490.jpg" aria-label="3. duyuru" aria-current="false"></button>
+            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/menu_espresso.jpg" aria-label="4. duyuru" aria-current="false"></button>
+            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/menu_cheesecake.jpg" aria-label="5. duyuru" aria-current="false"></button>
+            <button type="button" id="duyuru-gecis-dugmesi">Durdur</button>
+          </div>
+        </div>
+        <dialog class="duyuru-penceresi" id="duyuru-1" aria-labelledby="duyuru-baslik-1">
+          <h2 id="duyuru-baslik-1">Açılışa Özel İkinci Kahve %50 İndirimli</h2>
+          <p>İki kahve aldığında ikinci kahven %50 indirimli.</p>
+          <p>Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-2" aria-labelledby="duyuru-baslik-2">
+          <h2 id="duyuru-baslik-2">Kısa Bi Mola? Açıldı</h2>
+          <p>Sizinle tanışmak için çok heyecanlıyız!</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-3" aria-labelledby="duyuru-baslik-3">
+          <h2 id="duyuru-baslik-3">Öğrencilere Hafta İçi %25 İndirim</h2>
+          <p>Hafta içi öğrenci kartını gösterenlere kahvelerde %25 indirim var.</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-4" aria-labelledby="duyuru-baslik-4">
+          <h2 id="duyuru-baslik-4">Espresso Tadım Günü</h2>
+          <p>Cumartesi saat 15.00’te espresso tadımına bekleriz.</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+        <dialog class="duyuru-penceresi" id="duyuru-5" aria-labelledby="duyuru-baslik-5">
+          <h2 id="duyuru-baslik-5">San Sebastian Peynirli Kek Menüde</h2>
+          <p>San Sebastian peynirli kekimizi henüz denemediniz mi? Bir dilim kek ve kahveyle kısa bi mola verin.</p>
+          <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
+        </dialog>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <!-- Kafenin yazı logosunu gösterir. -->
+          <strong>Kısa Bi Mola?</strong>
+          <p class="footer-tagline">Bir kahve, bir nefes, kısa bi mola.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Alt bağlantılar">
+          <ul class="footer-links" role="list">
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="index.html#menu">Menü</a></li>
+            <li><a href="index.html#gallery">Galeri</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <!-- Alt bilgiden içerik yönetim paneline ulaşılır. -->
+            <li><a href="yonetim-paneli.html">Yönetim Paneli</a></li>
+          </ul>
+        </nav>
+        <!-- Alt bilgide kafenin konumunu ve iletişim bilgilerini gösterir. -->
+        <div class="footer-contact">
+          <p>Adres: Karabaş Mahallesi, Pertev Paşa Caddesi No: 2, İzmit / Kocaeli</p>
+          <p>Telefon: 0555 555 55 55</p>
+          <p>Instagram: @kisabimola</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">Kısa Bi Mola?</p>
+        <p class="footer-made">Tasarımcı: Sueda Tut</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
