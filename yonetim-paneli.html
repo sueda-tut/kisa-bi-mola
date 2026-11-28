@@ -37,9 +37,51 @@
       border-radius: 6px;
       font: inherit;
     }
+
+    /* Giriş kartını krem zemin üzerinde ortalar. */
+    .yonetim-giris-alani { padding: clamp(28px, 8vw, 96px) 20px; background: var(--cream-dark); }
+    .yonetim-giris-karti {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: clamp(24px, 6vw, 48px);
+      border-radius: 24px;
+      background: var(--warm-white);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .yonetim-giris-isareti {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #74263e;
+      color: var(--cream);
+      font-size: 28px;
+    }
+    .yonetim-giris-karti h1 { font: 500 clamp(32px, 6vw, 44px) var(--font-serif); }
+    .yonetim-giris-marka { margin: 6px 0 20px; color: #74263e; }
+
+    /* Giriş alanlarını ve hata mesajını aynı kartta gösterir. */
+    #yonetim-giris-formu { display: grid; gap: 8px; text-align: left; }
+    #yonetim-giris-formu input {
+      width: 100%;
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 1px solid var(--border-mid);
+      margin-bottom: 10px;
+      background: transparent;
+      font: inherit;
+    }
+    #yonetim-giris-formu .btn { justify-content: center; background: #74263e; color: var(--cream); }
+    #yonetim-giris-mesaji { color: #74263e; }
+    /* Giriş sonrası odaklanan başlığı görsel çerçeve olmadan gösterir. */
+    #yonetim-paneli-basligi:focus { outline: none; }
   </style>
   <!-- Ortak mobil menüyü çalıştırır. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="icerik-yonetimi.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body class="tanim-sayfasi gorselli-sayfa">
@@ -133,77 +175,91 @@
     </div>
   </header>
   <main>
+
+    <!-- Ders sunumu için örnek yönetici giriş ekranı. -->
+    <section class="yonetim-giris-alani" id="yonetim-giris-alani" aria-labelledby="yonetim-giris-basligi">
+      <div class="yonetim-giris-karti">
+        <span class="yonetim-giris-isareti" aria-hidden="true">☕</span>
+        <h1 id="yonetim-giris-basligi">Yönetim Paneli</h1>
+        <p class="yonetim-giris-marka">Kısa Bi Mola?</p>
+        <form id="yonetim-giris-formu">
+          <label for="yonetim-eposta">Yönetici E-postası</label>
+          <input id="yonetim-eposta" type="email" autocomplete="off" required>
+          <label for="yonetim-sifre">Şifre</label>
+          <input id="yonetim-sifre" type="password" autocomplete="off" inputmode="numeric" required>
+          <p id="yonetim-giris-mesaji" role="status"></p>
+          <button type="submit" class="btn">Giriş Yap</button>
+        </form>
+      </div>
+    </section>
+    <!-- Örnek giriş başarılı olduğunda paneli gösterir. -->
+    <div id="yonetim-paneli-icerigi" hidden>
     <!-- Sayfanın başlığını fotoğraflı giriş alanında gösterir. -->
     <div class="ic-sayfa-gorseli">
       <img src="asstes/pc500k-seoul-7106196.jpg" alt="" width="1200" height="420">
       <div class="ic-sayfa-basligi container">
-        <h1 class="section-heading">Yönetim Paneli</h1>
+        <h1 class="section-heading" id="yonetim-paneli-basligi" tabindex="-1">Yönetim Paneli</h1>
       </div>
     </div>
     <div class="yonetim-icerigi container ic-sayfa-icerigi">
-    <p>Bu örnek panelde girilen bilgiler yalnızca ekranda kalır.</p>
+
     <div class="yonetim-formlari">
       <!-- Ürünler için veri giriş alanlarını bir arada gösterir. -->
       <section class="yonetim-karti" aria-labelledby="panel-baslik-1">
         <h2 id="panel-baslik-1">Ürünler</h2>
-        <form>
-          <label for="panel-alan-1-1">Ürün adı</label>
-          <input id="panel-alan-1-1" name="panel-alan-1-1" type="text">
-          <label for="panel-alan-1-2">Kategori</label>
-          <select id="panel-alan-1-2" name="panel-alan-1-2">
+        <form data-kayit-turu="urun">
+          <label for="panel-urun-adi">Ürün Adı</label>
+          <input id="panel-urun-adi" name="baslik" required>
+          <label for="panel-kategori">Kategori</label>
+          <select id="panel-kategori" name="kategori" required>
             <option value="">Seçiniz</option>
-            <option>Kahveler</option>
-            <option>Tatlılar</option>
-            <option>Atıştırmalıklar</option>
+            <option>Kahveler</option><option>Tatlılar</option><option>Atıştırmalıklar</option>
           </select>
-          <label for="panel-alan-1-3">Fiyat (TL)</label>
-          <input id="panel-alan-1-3" name="panel-alan-1-3" type="number" min="0" step="0.01">
-          <label for="panel-alan-1-4">Açıklama</label>
-          <textarea id="panel-alan-1-4" name="panel-alan-1-4" rows="4"></textarea>
-          <label for="panel-alan-1-5">Ürün görseli</label>
-          <input id="panel-alan-1-5" name="panel-alan-1-5" type="file" accept="image/*">
+          <label for="panel-fiyat">Fiyat (TL)</label>
+          <input id="panel-fiyat" name="fiyat" type="number" min="0" step="0.01" required>
+          <label for="panel-urun-aciklamasi">Açıklama</label>
+          <textarea id="panel-urun-aciklamasi" name="metin" rows="4" required></textarea>
+          <label for="panel-dosya-1">Görsel</label>
+          <input id="panel-dosya-1" name="dosyalar" type="file" accept=".jpg,.jpeg,.png,.webp,.gif" required>
+          <button type="submit" class="btn btn-primary">Ekle</button>
+          <p role="status"></p>
         </form>
       </section>
       <!-- Duyurular için veri giriş alanlarını bir arada gösterir. -->
       <section class="yonetim-karti" aria-labelledby="panel-baslik-2">
         <h2 id="panel-baslik-2">Duyurular</h2>
-        <form>
-          <label for="panel-alan-2-1">Başlık</label>
-          <input id="panel-alan-2-1" name="panel-alan-2-1" type="text">
-          <label for="panel-alan-2-2">Yayın tarihi</label>
-          <input id="panel-alan-2-2" name="panel-alan-2-2" type="date">
-          <label for="panel-alan-2-3">İçerik</label>
-          <textarea id="panel-alan-2-3" name="panel-alan-2-3" rows="4"></textarea>
-          <label for="panel-alan-2-4">PDF belgesi</label>
-          <input id="panel-alan-2-4" name="panel-alan-2-4" type="file" accept=".pdf,application/pdf">
-          <label for="panel-alan-2-5">Word belgesi</label>
-          <input id="panel-alan-2-5" name="panel-alan-2-5" type="file" accept=".doc,.docx">
-          <label for="panel-alan-2-6">Duyuru görseli</label>
-          <input id="panel-alan-2-6" name="panel-alan-2-6" type="file" accept="image/*">
+        <form data-kayit-turu="duyuru">
+          <label for="panel-baslik-metin-2">Başlık</label>
+          <input id="panel-baslik-metin-2" name="baslik" required>
+          <label for="panel-metin-2">İçerik</label>
+          <textarea id="panel-metin-2" name="metin" rows="4" required></textarea>
+          <label for="panel-dosya-2">Görsel ve İsteğe Bağlı Belgeler</label>
+          <input id="panel-dosya-2" name="dosyalar" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx" multiple required>
+          <button type="submit" class="btn btn-primary">Ekle</button>
+          <p role="status"></p>
         </form>
       </section>
       <!-- Sayfa İçerikleri için veri giriş alanlarını bir arada gösterir. -->
       <section class="yonetim-karti" aria-labelledby="panel-baslik-3">
         <h2 id="panel-baslik-3">Sayfa İçerikleri</h2>
-        <form>
-          <label for="panel-alan-3-1">Sayfa</label>
-          <select id="panel-alan-3-1" name="panel-alan-3-1">
+        <form data-kayit-turu="sayfa">
+          <label for="panel-sayfa-secimi">Sayfa</label>
+          <select id="panel-sayfa-secimi" name="sayfa" required>
             <option value="">Seçiniz</option>
-            <option>Ana Sayfa</option>
-            <option>Hakkımızda</option>
-            <option>Misyon ve Vizyon</option>
-            <option>Ürünlerimiz</option>
-            <option>Birimlerimiz</option>
-            <option>İletişim</option>
+            <option>Ana Sayfa</option><option>Hakkımızda</option><option>Misyon ve Vizyon</option>
+            <option>Ürünlerimiz</option><option>Birimlerimiz</option><option>İletişim</option>
           </select>
-          <label for="panel-alan-3-2">Başlık</label>
-          <input id="panel-alan-3-2" name="panel-alan-3-2" type="text">
-          <label for="panel-alan-3-3">Metin</label>
-          <textarea id="panel-alan-3-3" name="panel-alan-3-3" rows="4"></textarea>
-          <label for="panel-alan-3-4">Sayfa görseli</label>
-          <input id="panel-alan-3-4" name="panel-alan-3-4" type="file" accept="image/*">
+          <label for="panel-baslik-metin-3">Başlık</label>
+          <input id="panel-baslik-metin-3" name="baslik" required>
+          <label for="panel-metin-3">İçerik</label>
+          <textarea id="panel-metin-3" name="metin" rows="4" required></textarea>
+          <label for="panel-dosya-3">Görsel</label>
+          <input id="panel-dosya-3" name="dosyalar" type="file" accept=".jpg,.jpeg,.png,.webp,.gif" required>
+          <button type="submit" class="btn btn-primary">Ekle</button>
+          <p role="status"></p>
         </form>
       </section>
+    </div>
     </div>
     </div>
   </main>
@@ -228,7 +284,7 @@
         <!-- Alt bilgide kafenin konumunu ve iletişim bilgilerini gösterir. -->
         <div class="footer-contact">
           <p>Adres: Karabaş Mahallesi, Pertev Paşa Caddesi No: 2, İzmit / Kocaeli</p>
-          <p>Telefon: 0555 555 55 55</p>
+          <p>Telefon: +90 555 555 55 55</p>
           <p>Instagram: @kisabimola</p>
         </div>
       </div>
@@ -239,5 +295,7 @@
       </div>
     </div>
   </footer>
+
+  <script src="yonetim-giris.js" defer></script>
 </body>
 </html>

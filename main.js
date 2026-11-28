@@ -4,6 +4,7 @@
    0. CORE INIT & ANIMATION BOOTSTRAP
    ────────────────────────────────────────────────────────── */
 function initCore() {
+  galeriBuyutmeyiBaslat();
   initNav();            // Navigation scroll + mobile menu
   initMenuFilter();     // Menu category tabs
 }
@@ -670,4 +671,20 @@ function urunTanitiminiBaslat() {
   // Hareketi azaltmayı seçen kullanıcı için geçiş elle başlatılır.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) gecisiDurdur();
   else gecisiBaslat();
+}
+
+// Seçilen küçük fotoğrafın adresini ve açıklamasını büyük pencereye aktarır.
+function galeriBuyutmeyiBaslat() {
+  const pencere = document.getElementById('galeri-penceresi');
+  if (!pencere) return;
+  const buyukGorsel = document.getElementById('galeri-buyuk-gorsel');
+
+  document.querySelectorAll('.galeri-dugmesi').forEach((dugme) => {
+    dugme.addEventListener('click', () => {
+      const gorsel = dugme.querySelector('img');
+      buyukGorsel.src = gorsel.currentSrc || gorsel.src;
+      buyukGorsel.alt = gorsel.alt;
+      pencere.showModal();
+    });
+  });
 }

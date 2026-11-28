@@ -12,6 +12,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css">
+  <script src="icerik-yonetimi.js" defer></script>
   <script src="duyurular.js" defer></script>
   <!-- Mobil menü için şablonun ortak kodunu yükler. -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -121,17 +122,17 @@
       <div class="container">
         <!-- Arşivde her seferinde tek duyuruyu geniş bir fotoğraf üzerinde gösterir. -->
         <div id="arsiv-duyuru" class="duyuru-acilisi arsiv-duyuru" aria-label="Arşiv duyuruları">
-          <img id="hero-img" class="arsiv-duyuru-gorseli" src="asstes/gallery_barista_pour.png" alt="">
+          <img id="hero-img" class="arsiv-duyuru-gorseli" src="asstes/8088465-garden-7111101.jpg" alt="">
           <div class="arsiv-duyuru-icerigi">
-            <h2><button type="button" id="acilis-duyuru-basligi" class="duyuru-baslik-dugmesi" data-duyuru="duyuru-1">Açılışa Özel İkinci Kahve %50 İndirimli</button></h2>
-            <p id="acilis-duyuru-ozeti">İki kahve aldığında ikinci kahven %50 indirimli.</p>
-            <p id="acilis-duyuru-tarihi">Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
+            <h2><button type="button" id="acilis-duyuru-basligi" class="duyuru-baslik-dugmesi" data-duyuru="duyuru-1">Kısa Bi Mola? Açıldı</button></h2>
+            <p id="acilis-duyuru-ozeti">Sizinle tanışmak için çok heyecanlıyız!</p>
+            <p id="acilis-duyuru-tarihi" hidden>Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
           </div>
           <button type="button" class="duyuru-oku duyuru-oku-sol" id="onceki-duyuru" aria-label="Önceki duyuru">‹</button>
           <button type="button" class="duyuru-oku duyuru-oku-sag" id="sonraki-duyuru" aria-label="Sonraki duyuru">›</button>
           <div class="duyuru-gostergeleri" role="group" aria-label="Duyuru seçimi">
-            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/gallery_barista_pour.png" aria-label="1. duyuru" aria-current="true"></button>
-            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/8088465-garden-7111101.jpg" aria-label="2. duyuru" aria-current="false"></button>
+            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/8088465-garden-7111101.jpg" aria-label="1. duyuru" aria-current="true"></button>
+            <button type="button" class="duyuru-noktasi" data-gorsel="asstes/gallery_barista_pour.png" aria-label="2. duyuru" aria-current="false"></button>
             <button type="button" class="duyuru-noktasi" data-gorsel="asstes/hoahoa111-cafe-5972490.jpg" aria-label="3. duyuru" aria-current="false"></button>
             <button type="button" class="duyuru-noktasi" data-gorsel="asstes/menu_espresso.jpg" aria-label="4. duyuru" aria-current="false"></button>
             <button type="button" class="duyuru-noktasi" data-gorsel="asstes/menu_cheesecake.jpg" aria-label="5. duyuru" aria-current="false"></button>
@@ -139,14 +140,14 @@
           </div>
         </div>
         <dialog class="duyuru-penceresi" id="duyuru-1" aria-labelledby="duyuru-baslik-1">
-          <h2 id="duyuru-baslik-1">Açılışa Özel İkinci Kahve %50 İndirimli</h2>
-          <p>İki kahve aldığında ikinci kahven %50 indirimli.</p>
-          <p>Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
+          <h2 id="duyuru-baslik-1">Kısa Bi Mola? Açıldı</h2>
+          <p>Sizinle tanışmak için çok heyecanlıyız!</p>
           <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
         </dialog>
         <dialog class="duyuru-penceresi" id="duyuru-2" aria-labelledby="duyuru-baslik-2">
-          <h2 id="duyuru-baslik-2">Kısa Bi Mola? Açıldı</h2>
-          <p>Sizinle tanışmak için çok heyecanlıyız!</p>
+          <h2 id="duyuru-baslik-2">Açılışa Özel İkinci Kahve %50 İndirimli</h2>
+          <p>İki kahve aldığında ikinci kahven %50 indirimli.</p>
+          <p>Son geçerlilik tarihi: <time datetime="2026-12-31">31 Aralık 2026</time></p>
           <form method="dialog"><button class="btn btn-primary">Kapat</button></form>
         </dialog>
         <dialog class="duyuru-penceresi" id="duyuru-3" aria-labelledby="duyuru-baslik-3">
@@ -188,7 +189,7 @@
         <!-- Alt bilgide kafenin konumunu ve iletişim bilgilerini gösterir. -->
         <div class="footer-contact">
           <p>Adres: Karabaş Mahallesi, Pertev Paşa Caddesi No: 2, İzmit / Kocaeli</p>
-          <p>Telefon: 0555 555 55 55</p>
+          <p>Telefon: +90 555 555 55 55</p>
           <p>Instagram: @kisabimola</p>
         </div>
       </div>

@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="icerik-yonetimi.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body class="tanim-sayfasi gorselli-sayfa">
@@ -114,15 +115,15 @@
     </div>
     <div class="container ic-sayfa-icerigi">
       <!-- Birimler ayrı bağlantılarla açılabilen bölümlerdir. -->
-      <section class="tanim-bolumu tanim-karti" id="kahve-bari">
+      <section class="tanim-bolumu tanim-karti genis-tanim-karti" id="kahve-bari">
         <h2>Kahve Barı</h2>
-        <p>Espresso, kapuçino ve diğer kahveler burada hazırlanır.</p>
+        <p>Espresso, cappucino ve diğer kahveler burada hazırlanır.</p>
       </section>
-      <section class="tanim-bolumu tanim-karti" id="mutfak">
+      <section class="tanim-bolumu tanim-karti genis-tanim-karti" id="mutfak">
         <h2>Mutfak</h2>
         <p>Tatlılar, tereyağlı kruvasan ve füme tavuklu sandviç burada hazırlanır.</p>
       </section>
-      <section class="tanim-bolumu tanim-karti" id="servis">
+      <section class="tanim-bolumu tanim-karti genis-tanim-karti" id="servis">
         <h2>Servis</h2>
         <button type="button" class="btn btn-primary" id="garson-cagir">Garson Çağır</button>
         <p id="servis-mesaji" role="status"></p>
@@ -150,7 +151,7 @@
         <!-- Alt bilgide kafenin konumunu ve iletişim bilgilerini gösterir. -->
         <div class="footer-contact">
           <p>Adres: Karabaş Mahallesi, Pertev Paşa Caddesi No: 2, İzmit / Kocaeli</p>
-          <p>Telefon: 0555 555 55 55</p>
+          <p>Telefon: +90 555 555 55 55</p>
           <p>Instagram: @kisabimola</p>
         </div>
       </div>
