@@ -2,13 +2,13 @@
 document.querySelectorAll('[data-duyuru]').forEach((dugme) => {
   dugme.addEventListener('click', () => {
     const pencere = document.getElementById(dugme.dataset.duyuru);
-    pencere.showModal();
+    if (pencere) pencere.showModal();
   });
 });
 // Ana sayfada ve arşivde duyuruları sırayla gösterir.
 const acilis = document.getElementById('arsiv-duyuru') || document.getElementById('hero');
-if (acilis) {
-  const noktalar = acilis.querySelectorAll('.duyuru-noktasi');
+const noktalar = acilis?.querySelectorAll('.duyuru-noktasi');
+if (noktalar?.length) {
   const gorsel = document.getElementById('hero-img');
   const baslik = document.getElementById('acilis-duyuru-basligi');
   const ozet = document.getElementById('acilis-duyuru-ozeti');
@@ -21,12 +21,28 @@ if (acilis) {
   function duyuruyuGoster(yeniSira) {
     noktalar[sira].setAttribute('aria-current', 'false');
     sira = (yeniSira + noktalar.length) % noktalar.length;
-    const pencere = document.getElementById('duyuru-' + (sira + 1));
+    const kimlik = noktalar[sira].dataset.pencere || 'duyuru-' + (sira + 1);
+    const pencere = document.getElementById(kimlik);
     gorsel.src = noktalar[sira].dataset.gorsel;
     baslik.textContent = pencere.querySelector('h2').textContent;
     ozet.textContent = pencere.querySelector('p').textContent;
     // Kampanya tarihini yalnızca ilgili duyuruda gösterir.
-    document.getElementById('acilis-duyuru-tarihi').hidden = !pencere.querySelector('time');
+    const tarih = pencere.querySelector('time');
+    const tarihAlani = document.getElementById('acilis-duyuru-tarihi');
+    tarihAlani.replaceChildren();
+    if (tarih) tarihAlani.append('Son geçerlilik tarihi: ', tarih.cloneNode(true));
+    tarihAlani.hidden = !tarih;
+
+    // Ekrandaki duyuruya ait belge bağlantılarını görselin üzerinde gösterir.
+    const belgeAlani = document.getElementById('acilis-duyuru-belgeleri');
+    const baglantilar = [...pencere.querySelectorAll('.icerik-belgesi')];
+    belgeAlani.replaceChildren();
+    if (baglantilar.length) {
+      const metin = document.createElement('p');
+      metin.textContent = 'Konuyla ilgili bilgilere buradan ulaşabilirsiniz.';
+      belgeAlani.append(metin, ...baglantilar.map((baglanti) => baglanti.cloneNode(true)));
+    }
+    belgeAlani.hidden = !baglantilar.length;
     ayrinti.dataset.duyuru = pencere.id;
     noktalar[sira].setAttribute('aria-current', 'true');
   }
@@ -57,7 +73,20 @@ if (acilis) {
     else durdur();
   });
 
+  // Sayfa açıldığında ilk sıradaki duyuruyu ve göstergesini seçer.
+  duyuruyuGoster(0);
+
   // Hareketi azaltmayı seçen kullanıcı geçişi isterse başlatabilir.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) durdur();
   else baslat();
+}
+else if (acilis) {
+  // Son duyuru da silinirse boş durumu gösterir.
+  document.getElementById('acilis-duyuru-basligi').textContent = 'Duyuru Bulunmuyor';
+  document.getElementById('acilis-duyuru-basligi').disabled = true;
+  document.getElementById('acilis-duyuru-ozeti').textContent = '';
+  document.getElementById('acilis-duyuru-tarihi').hidden = true;
+  document.getElementById('acilis-duyuru-belgeleri').hidden = true;
+  acilis.querySelector('.duyuru-gostergeleri').style.display = 'none';
+  acilis.querySelectorAll('.duyuru-oku').forEach((ok) => { ok.hidden = true; });
 }

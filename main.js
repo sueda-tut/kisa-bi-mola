@@ -488,9 +488,12 @@ function initNav() {
   const hamburger = document.getElementById('nav-hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
   const closeBtn  = document.getElementById('mobile-menu-close');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
+  const mobileLinks = mobileMenu?.querySelectorAll('a');
 
   if (!navbar) return;
+
+  // Menü, üst çubuğun bulanıklığından etkilenmeden ekrana sabitlenir.
+  if (mobileMenu) document.body.append(mobileMenu);
 
   // Scroll behaviour — throttled with RAF to avoid layout thrash on every pixel
   const sections  = Array.from(document.querySelectorAll('section[id]'));
@@ -543,7 +546,7 @@ function initNav() {
   }
 
   // Close on link click
-  mobileLinks.forEach(link => {
+  mobileLinks?.forEach(link => {
     link.addEventListener('click', closeMobileMenu);
   });
 
@@ -561,17 +564,8 @@ function openMobileMenu() {
   hamburger.setAttribute('aria-expanded', 'true');
   document.body.style.overflow = 'hidden';
 
-  // Stagger menu links
-  gsap.fromTo('.mobile-link',
-    { opacity: 0, x: -24 },
-    {
-      opacity: 1, x: 0,
-      duration: 0.5,
-      ease: 'power3.out',
-      stagger: 0.07,
-      delay: 0.15
-    }
-  );
+  // Menü her açıldığında ilk bağlantıdan başlar.
+  mobileMenu.scrollTop = 0;
 }
 
 function closeMobileMenu() {
@@ -632,6 +626,8 @@ function urunTanitiminiBaslat() {
   if (!bolum) return;
 
   const urunler = bolum.querySelectorAll('.urun-tanitimi');
+  if (!urunler.length) { bolum.hidden = true; return; }
+  urunler[0].hidden = false;
   const gecisDugmesi = document.getElementById('urun-gecis-dugmesi');
   let sira = 0;
   let zamanlayici;
