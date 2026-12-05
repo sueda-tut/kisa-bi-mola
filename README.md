@@ -82,7 +82,7 @@ Yeni bir ürün kaydedildiğinde içeriği tarayıcının yerel depolama alanın
 
 ## 6. Kurulum ve Çalıştırma
 
-1. [Proje deposundaki](https://github.com/sueda-tut/kisa-bi-mola) dosyaları indir ve arşivden çıkar.
+1. [Proje dosyalarını ZIP olarak indir](https://codeload.github.com/sueda-tut/kisa-bi-mola/zip/refs/heads/main) ve arşivden çıkar.
 2. Ana sayfayı görmek için index.html dosyasını tarayıcıda aç.
 3. Yönetim panelini denemek için yonetim-paneli.html dosyasını aç.
 4. Bir kayıt ekledikten sonra aynı site adresi ve tarayıcı üzerinden ilgili sayfayı yenile.
@@ -104,7 +104,9 @@ Yeni bir ürün kaydedildiğinde içeriği tarayıcının yerel depolama alanın
 
 ## 9. Canlı Demo
 
-[Kısa Bi Mola? canlı demosunu aç](https://sueda-tut.github.io/kisa-bi-mola/). [Kaynak dosyaları](https://github.com/sueda-tut/kisa-bi-mola)
+[Kısa Bi Mola? canlı demosunu aç](https://sueda-tut.github.io/kisa-bi-mola/)
+
+[Kaynak dosyalarını ZIP olarak indir](https://codeload.github.com/sueda-tut/kisa-bi-mola/zip/refs/heads/main)
 
 ## 10. Ekran Görüntüleri
 
