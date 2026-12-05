@@ -104,7 +104,7 @@ Yeni bir ürün kaydedildiğinde içeriği tarayıcının yerel depolama alanın
 
 ## 9. Canlı Demo
 
-Canlı demo henüz yayımlanmadı. Yayın adresi hazır olduğunda bu bölüme eklenecek. [Kaynak dosyaları](https://github.com/sueda-tut/kisa-bi-mola)
+[Kısa Bi Mola? canlı demosunu aç](https://sueda-tut.github.io/kisa-bi-mola/). [Kaynak dosyaları](https://github.com/sueda-tut/kisa-bi-mola)
 
 ## 10. Ekran Görüntüleri
 
